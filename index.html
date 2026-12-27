@@ -677,7 +677,7 @@
       <div class="contact-panel reveal">
         <h2>Envíanos un mensaje</h2>
         <p class="sub">La primera visita técnica y la cotización no tienen costo ni compromiso.</p>
-        <form id="leadForm">
+        <form id="leadForm" action="https://formspree.io/f/xljnakly" method="POST">
           <div id="formFields">
             <div class="form-row">
               <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" required placeholder="Tu nombre completo"></div>
@@ -859,14 +859,40 @@
     wireEntrance(servicesSection.querySelector('.section-head'));
   })();
 
+
   // Formulario de leads — página estática, sin backend propio.
   // Conecta el <form> a Formspree/Getform/EmailJS cambiando su "action".
-  const form = document.getElementById('leadForm');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
+const form = document.getElementById('leadForm');
+
+form.addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const button = form.querySelector('button[type="submit"]');
+  if (button.disabled) return;
+  button.disabled = true;
+  const originalText = button.textContent;
+  button.textContent = 'Enviando…';
+
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    });
+
+    if (!response.ok) {
+      throw new Error('No se pudo enviar el mensaje');
+    }
+
     document.getElementById('formFields').style.display = 'none';
     document.getElementById('formSuccess').style.display = 'block';
-  });
+    form.reset();
+  } catch (error) {
+    alert('No se pudo enviar el mensaje. Inténtalo nuevamente.');
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+});
 </script>
 
 </body>
