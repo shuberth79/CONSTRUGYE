@@ -230,7 +230,7 @@
     font-family:var(--num-font); font-weight:600; font-size:clamp(4.4rem, 7.4vw, 7rem);
     line-height:1; color:rgba(23,21,18,.16); letter-spacing:-.02em;
     transition:color .35s ease, transform .4s cubic-bezier(.22,1,.36,1);
-    will-change:transform;
+    will-change:transform; justify-self:start; transform-origin:left center; /* Mantener numero dentro de la fila al enfocar; zoom original ESTUDIOARQ ----------(30/12/2026) */
     transform:translateY(var(--parallax, 0px));
   }
   .service-row:hover .num{color:rgba(23,21,18,.32); transform:translateX(24px) scale(1.32);}
@@ -424,6 +424,29 @@
 
 
 
+/* Hero principal: encuadre intermedio de movil vertical, muestra 60% del ancho ----------(30/12/2026) */
+@media(max-width:680px) and (orientation:portrait){
+  #heroCarousel{min-height:max(640px,100svh);align-items:center;}
+  #heroCarousel .hero-slide{overflow:hidden;}
+  #heroCarousel .hero-slide::before{content:"";position:absolute;inset:-14px;background:var(--hero-mobile-image) center/cover no-repeat;filter:blur(10px) brightness(.66);}
+  #heroCarousel .hero-slide img{position:absolute;display:block;top:clamp(98px,12.5svh,112px);left:-33.3333%;width:166.6667%;max-width:none;height:auto;object-fit:contain;object-position:center top;transform:none;mask-image:linear-gradient(to bottom,transparent 0%,#000 4%,#000 63%,transparent 100%);} /* Filo superior bajo header, como Diseno Arquitectonico ----------(30/12/2026) */
+  #heroCarousel .hero-overlay{background:linear-gradient(180deg,rgba(10,9,8,.10) 0%,rgba(10,9,8,.05) 27%,rgba(10,9,8,.42) 48%,rgba(10,9,8,.78) 73%,rgba(10,9,8,.91) 100%);pointer-events:none;}
+  #heroCarousel .hero-slide:nth-child(1){--hero-mobile-image:url('assets/hero/hero-01.jpg');}
+  #heroCarousel .hero-slide:nth-child(2){--hero-mobile-image:url('assets/hero/hero-02.jpg');}
+  #heroCarousel .hero-slide:nth-child(3){--hero-mobile-image:url('assets/hero/hero-03.jpg');}
+  #heroCarousel .hero-slide:nth-child(4){--hero-mobile-image:url('assets/hero/hero-04.jpg');}
+  #heroCarousel .hero-slide:nth-child(5){--hero-mobile-image:url('assets/hero/hero-05.jpg');}
+  #heroCarousel .hero-slide:nth-child(6){--hero-mobile-image:url('assets/hero/hero-06.jpg');}
+  #heroCarousel .hero-slide:nth-child(7){--hero-mobile-image:url('assets/hero/hero-08.jpg');}
+  #heroCarousel .hero-slide:nth-child(8){--hero-mobile-image:url('assets/hero/hero-09.jpg');}
+}
+@keyframes heroMobileZoomOut{from{transform:scale(1.08);}to{transform:scale(1);}}
+@media(max-width:680px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){
+  #heroCarousel .hero-slide img{transform-origin:center top;animation:heroMobileZoomOut 6.6s linear both;}
+}
+@media(max-width:680px) and (orientation:portrait) and (prefers-reduced-motion:reduce){
+  #heroCarousel .hero-slide img{animation:none;transform:none;}
+}
 </style>
 </head>
 <body>
@@ -466,13 +489,12 @@
   <!-- HERO — carrusel crossfade + ken burns -->
   <!-- ---------- HERO Modificado para detección de fondo (claro / oscuro)----------(26/12/2026)-->
   <section class="hero" id="heroCarousel" data-bg="dark"> <!-- Se agrega: data-bg="dark"----------(26/12/2026)-->
-    <!-- ALT revisados segun imagen; hero-07 PNG ----------(29/12/2026) --><div class="hero-slide active"><img src="assets/hero/hero-01.jpg" alt="Edificio comercial de dos plantas con fachada acristalada e iluminación cálida al atardecer"></div>
+    <!-- Carrusel residencial: rutas y ALT revisados; se retira hero-07 sin archivo ----------(30/12/2026) --><div class="hero-slide active"><img src="assets/hero/hero-01.jpg" alt="Vivienda contemporánea de volúmenes blancos, ventanales de gran altura, jardín y acceso vehicular al atardecer"></div>
     <div class="hero-slide"><img src="assets/hero/hero-02.jpg" alt="Monte Carlo: vivienda costera con cubiertas inclinadas de madera, terrazas y jardín al atardecer"></div>
-    <div class="hero-slide"><img src="assets/hero/hero-03.jpg" alt="Residencia Velásquez: vivienda de dos plantas con ático, cubierta de madera y amplios ventanales"></div>
+    <div class="hero-slide"><img src="assets/hero/hero-03.jpg" alt="Vivienda contemporánea de dos plantas con cubierta inclinada de madera, ventanales y acceso vehicular"></div>
     <div class="hero-slide"><img src="assets/hero/hero-04.jpg" alt="Sala de estar con diseño interior contemporáneo, iluminación indirecta y acabados en tonos neutros"></div>
-    <div class="hero-slide"><img src="assets/hero/hero-05.jpg" alt="Interior de espacio expositivo con vitrinas, revestimientos de madera e iluminación técnica"></div>
-    <div class="hero-slide"><img src="assets/hero/hero-06.jpg" alt="Residencia Maldini: fachada neoclásica de dos plantas con pórtico de doble altura y ventanales"></div>
-    <div class="hero-slide"><img src="assets/hero/hero-07.png" alt="Interior contemporáneo con suelo de madera, vitrinas, pantalla decorativa y ventanales"></div>
+    <div class="hero-slide"><img src="assets/hero/hero-05.jpg" alt="Residencia Velásquez: vivienda de dos plantas con ático, cubierta de madera, amplios ventanales y terraza exterior"></div>
+    <div class="hero-slide"><img src="assets/hero/hero-06.jpg" alt="Residencia Maldini: fachada neoclásica de dos plantas con pórtico de doble altura, ventanales iluminados y garaje cubierto"></div>
     <div class="hero-slide"><img src="assets/hero/hero-08.jpg" alt="Edificio Cuadrado: fachada comercial con volúmenes geométricos, detalles rojos y estacionamiento"></div>
     <div class="hero-slide"><img src="assets/hero/hero-09.jpg" alt="Dormitorio contemporáneo con iluminación indirecta, acabados neutros y ventanal panorámico"></div>
     <div class="hero-overlay"></div>
